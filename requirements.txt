@@ -1,0 +1,14 @@
+pandas
+geopandas
+movingpandas
+keplergl
+plotly
+matplotlib
+notebook
+jupyterlab
+ipykernel
+hvplot
+geoviews
+colorcet
+bokeh
+shapely

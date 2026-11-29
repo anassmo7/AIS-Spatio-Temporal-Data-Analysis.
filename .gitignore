@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+*.nbconvert.ipynb
+
+# Local datasets and generated outputs
+data/*.gpkg
+data/*.geojson
+data/*.shp
+data/*.shx
+data/*.dbf
+data/*.prj
+data/*.csv
+outputs/*
+!outputs/README.md
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
