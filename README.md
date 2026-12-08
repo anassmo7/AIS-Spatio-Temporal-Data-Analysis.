@@ -1,50 +1,43 @@
 
 # AIS Spatio-Temporal Data Analysis
 
-Exploratory spatio-temporal analysis and visualisation of maritime vessel movements using Automatic Identification System (AIS) data and Python.
+**Exploratory Analysis and Visualisation of Maritime Vessel Movements Using Python and Automatic Identification System (AIS) Data**
 
-## 1. Project Overview
+## Project Overview
 
-This project investigates maritime vessel movements through **Exploratory Spatio-Temporal Data Analysis (ESTDA)** using AIS data and Python-based analytical tools.
+Maritime transportation plays an essential role in international trade and global supply chains. Understanding vessel movement patterns is important for analysing maritime traffic distribution, identifying frequently used shipping routes and examining the spatial and temporal characteristics of vessel activity. The Automatic Identification System (AIS) provides valuable information for this purpose by continuously transmitting vessel-related information, including geographical position, speed, course and identification details.
 
-The analysis combines geospatial data processing, vessel trajectory reconstruction, movement analysis and interactive visualisation to understand how vessels move through maritime spaces and how their movement patterns change over time.
+This project focuses on the application of **Exploratory Spatio-Temporal Data Analysis (ESTDA)** to maritime AIS datasets. It develops a Python-based analytical workflow to investigate vessel movements across geographical space and time. The analysis combines geospatial data processing, trajectory reconstruction, movement-characteristic calculations and interactive visualisation to transform individual AIS position records into meaningful representations of maritime traffic behaviour.
 
-By analysing timestamped vessel-position observations, the project explores geographical traffic distribution, vessel speed, movement direction, individual trajectories and aggregated maritime traffic flows.
+The primary emphasis is on understanding the geographical distribution of vessels, examining variations in vessel speed and direction, reconstructing individual vessel trajectories and identifying broader movement patterns through trajectory aggregation. By analysing successive AIS observations, the project explores how individual vessels move through maritime areas and how their trajectories can be represented and interpreted using spatial and temporal analytical techniques.
 
-The workflow uses Python libraries such as Pandas, GeoPandas and MovingPandas for data processing and trajectory analysis. Visualisation tools, including Kepler.gl, Plotly, HvPlot, GeoViews, Bokeh and Matplotlib, are used to represent vessel movements in two-dimensional and three-dimensional environments.
+The project also demonstrates the use of interactive visualisation technologies to explore maritime movements in two-dimensional and three-dimensional environments. These capabilities provide a foundation for more advanced investigations into maritime traffic density, shipping-route patterns, traffic concentration, congestion and port operational efficiency.
 
-The project provides a technical foundation for further research into maritime traffic density, shipping-route analysis, congestion assessment and port operational efficiency.
+## Research Objectives
 
-## 2. Project Objectives
+The overall objective of this project is to establish a structured methodology for processing, analysing and visualising maritime vessel movements using AIS data.
 
-The main objectives are to:
+The analysis begins with the examination and preparation of raw AIS observations to understand their structure, geographical coverage, temporal characteristics and data quality. Vessel speed and geographical distribution are subsequently investigated to identify basic movement patterns within the study area.
 
-- Inspect, clean and prepare AIS vessel-position data.
-- Examine vessel speed and geographical distribution.
-- Reconstruct individual vessel trajectories from timestamped observations.
-- Calculate trajectory-related movement characteristics, including speed and direction.
-- Visualise individual and multiple vessel trajectories in space and time.
-- Aggregate vessel trajectories to identify generalised maritime traffic flows.
-- Explore trajectory patterns and clusters.
-- Develop interactive geospatial and three-dimensional visualisations.
-- Establish a foundation for further AIS-based maritime traffic research.
+A further objective is to reconstruct individual vessel trajectories by organising AIS observations according to vessel identifiers and timestamps. This allows successive geographical positions to be connected into chronological movement sequences. The resulting trajectories are used to examine vessel speed, movement direction and spatial behaviour.
 
-## 3. Technologies and Libraries
+The project also investigates how individual trajectories can be aggregated to represent broader maritime traffic flows. Through trajectory aggregation and clustering techniques, it becomes possible to explore common movement patterns and identify areas where vessel routes are spatially concentrated.
 
-| Technology | Application |
-|---|---|
-| Python | Data analysis and workflow implementation |
-| Pandas | Tabular data processing |
-| GeoPandas | Geospatial data management |
-| MovingPandas | Vessel trajectory reconstruction and analysis |
-| Kepler.gl | Interactive geospatial visualisation |
-| Plotly | Interactive and 3D visualisation |
-| HvPlot | Interactive plotting |
-| GeoViews | Geospatial visualisation |
-| Bokeh | Interactive visual analytics |
-| Matplotlib | Static plots and graphical summaries |
+Finally, interactive geospatial and three-dimensional visualisation techniques are applied to improve the interpretation of vessel movements and provide a more comprehensive understanding of maritime traffic behaviour.
 
-## 4. Repository Structure
+## Technical Framework and Software
+
+The project is implemented using Python, which provides a flexible environment for data processing, geospatial analysis and visualisation.
+
+Pandas is used to manage and manipulate AIS records, while GeoPandas provides functionality for handling geographical information and spatial datasets. MovingPandas is used for trajectory reconstruction and movement analysis, allowing individual vessel observations to be organised into trajectories and examined over time.
+
+For visualisation, Kepler.gl is used to explore geographical vessel movements through interactive maps. Plotly provides capabilities for interactive graphical and three-dimensional representations. HvPlot, GeoViews and Bokeh support additional interactive spatial visualisations, while Matplotlib is used to generate static plots and graphical summaries.
+
+The combination of these tools provides an integrated analytical environment for investigating the spatial and temporal characteristics of maritime vessel movements.
+
+## Repository Structure
+
+The repository follows a modular structure to separate the analytical notebook, input dataset, project dependencies and generated outputs. This organisation supports reproducibility and makes it easier to maintain and extend the analytical workflow.
 
 ```text
 AIS-Spatio-Temporal-Data-Analysis/
@@ -63,215 +56,174 @@ AIS-Spatio-Temporal-Data-Analysis/
     └── README.md
 ```
 
-### Directory Description
+The `notebooks` directory contains the main Jupyter Notebook, which implements the AIS data analysis workflow. The `data` directory is intended for the input AIS dataset, while the `outputs` directory is used to store maps, plots and other analytical results. The `requirements.txt` file specifies the Python dependencies needed to reproduce the analysis, and `.gitignore` prevents unnecessary or restricted files from being tracked by Git.
 
-- `notebooks/`: Contains the Jupyter Notebook implementing the AIS analysis.
-- `data/`: Intended for storing the input AIS dataset.
-- `outputs/`: Intended for saving generated maps, plots and analytical results.
-- `requirements.txt`: Lists the Python dependencies required for the project.
-- `.gitignore`: Specifies files and directories that should not be tracked by Git.
+## AIS Dataset and Data Requirements
 
-## 5. Dataset Requirements
+The project uses an AIS dataset stored in GeoPackage format, named `ais.gpkg`. This dataset contains geographical vessel-position observations and associated movement information required for the analysis.
 
-The original analysis uses an AIS dataset stored in GeoPackage format:
+The original dataset is not distributed with the repository because AIS datasets may be subject to licensing conditions, privacy considerations and restrictions on redistribution. Users must obtain an appropriate dataset from an authorised data provider and ensure that its licence permits the intended research use.
+
+For compatibility with the existing notebook, the dataset should be placed in the following location:
 
 ```text
 data/ais.gpkg
 ```
 
-**Note:** The original AIS dataset is not included in this repository. Users must obtain a dataset that they are authorised to access and use. AIS data may be subject to licensing, privacy and redistribution restrictions.
+The analytical workflow expects several essential attributes. The `MMSI` field represents the Maritime Mobile Service Identity and is used to distinguish individual vessels. The `Timestamp` field records the date and time of each AIS observation, allowing vessel movements to be reconstructed chronologically. The `SOG` field represents Speed Over Ground and provides information about vessel movement speed. The `Name` field contains the vessel name and is used in selected visualisation procedures. The `geometry` field stores the geographical point associated with each AIS observation.
 
-### Expected AIS Attributes
+The expected timestamp format in the original notebook is `%d/%m/%Y %H:%M:%S`. Users should verify the dataset schema, field names, timestamp format and coordinate reference system before executing the analysis. Any differences in the original dataset structure may require modifications to the relevant notebook cells.
 
-The notebook expects the following fields:
+## Installation and Reproducibility
 
-| Attribute | Description |
-|---|---|
-| `MMSI` | Maritime Mobile Service Identity; unique vessel identifier |
-| `Timestamp` | Date and time of the AIS observation |
-| `SOG` | Speed Over Ground |
-| `Name` | Vessel name |
-| `geometry` | Geographic point geometry of the AIS observation |
+To reproduce the analysis, Python and JupyterLab should be installed in a suitable computing environment. A dedicated virtual environment is recommended to manage project dependencies and minimise compatibility issues between Python packages.
 
-The expected timestamp format is:
-
-```text
-%d/%m/%Y %H:%M:%S
-```
-
-Before running the notebook, verify that your dataset contains compatible attributes, valid timestamps and an appropriate coordinate reference system. If your dataset uses different field names or formats, modify the relevant notebook cells accordingly.
-
-## 6. Installation and Setup
-
-### Step 1: Clone the Repository
+First, clone the repository and navigate to the project directory:
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/AIS-Spatio-Temporal-Data-Analysis.git
-```
 
-Navigate to the project directory:
-
-```bash
 cd AIS-Spatio-Temporal-Data-Analysis
 ```
 
-### Step 2: Create a Python Virtual Environment
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-### Step 3: Activate the Environment
-
-For Windows PowerShell:
+On Windows, activate the environment using:
 
 ```powershell
 .venv\Scripts\activate
 ```
 
-For Linux or macOS:
+On Linux or macOS, use:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### Step 4: Install Dependencies
-
-Upgrade pip:
+Upgrade the Python package installer and install the required dependencies:
 
 ```bash
 python -m pip install --upgrade pip
-```
 
-Install the required packages:
-
-```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Add the AIS Dataset
-
-Place your authorised AIS GeoPackage inside the `data` directory:
-
-```text
-data/ais.gpkg
-```
-
-### Step 6: Launch JupyterLab
+After installing the dependencies, start JupyterLab:
 
 ```bash
 jupyter lab
 ```
 
-Open the following notebook:
+Open `notebooks/AIS_Data_Analysis.ipynb` and execute the notebook cells sequentially. Before running the notebook, ensure that the AIS GeoPackage is available in the `data` directory and that its attributes are compatible with the analytical workflow.
 
-```text
-notebooks/AIS_Data_Analysis.ipynb
-```
+## Methodology and Analytical Workflow
 
-Execute the notebook cells sequentially.
+The analytical methodology is organised into interconnected stages, beginning with raw AIS data inspection and progressing towards trajectory reconstruction, spatial aggregation and visual exploration.
 
-## 7. Analytical Workflow
+### AIS Data Import and Initial Exploration
 
-The project follows a structured workflow consisting of the following stages.
+The first stage involves importing the AIS GeoPackage into the Python environment and examining its structure. The number of observations, available attributes, data types and geographical extent are investigated to understand the characteristics of the dataset.
 
-### 7.1 AIS Data Loading and Inspection
+Initial spatial visualisations are generated to examine the geographical distribution of vessel-position observations. This provides an overview of the study area and helps identify regions with concentrated vessel activity.
 
-The AIS GeoPackage is imported and examined to understand its dimensions, attributes, geographical coverage and data quality. Initial visualisations are generated to explore the spatial distribution of vessel-position observations.
+### Vessel Speed and Movement Analysis
 
-### 7.2 Vessel Speed Analysis
+The Speed Over Ground attribute is examined to understand the distribution of vessel speeds and identify variations in movement behaviour. Statistical summaries and graphical representations are used to explore the observed speed values.
 
-The Speed Over Ground (SOG) attribute is examined to understand vessel movement characteristics. Speed distributions are explored, and observations with positive SOG values can be selected for analysing moving vessels.
+Observations with positive speed values can be selected when the objective is to investigate moving vessels. However, zero-speed observations should also be considered in studies involving anchorage behaviour, vessel waiting and port congestion, as stationary periods may contain important operational information.
 
-Zero-speed observations should be retained when investigating anchorage, waiting behaviour or port congestion.
+### Spatial and Temporal Data Preparation
 
-### 7.3 Spatial and Temporal Data Preparation
+The AIS observations are prepared for trajectory reconstruction by extracting geographical coordinates and converting timestamps into an appropriate datetime format.
 
-Geographical coordinates are extracted from the geometry field, and timestamps are converted into datetime format. The AIS observations are organised by vessel identifier and chronological order.
+The data are organised according to vessel identifiers and observation times. This chronological arrangement is essential for connecting successive AIS positions and representing the movement history of individual vessels.
 
-### 7.4 Vessel Trajectory Reconstruction
+### Vessel Trajectory Reconstruction
 
-MovingPandas is used to reconstruct individual vessel trajectories by grouping AIS observations according to MMSI. Each trajectory represents the chronological movement of a vessel through geographical space.
+MovingPandas is applied to reconstruct vessel trajectories from successive AIS observations. The dataset is grouped according to MMSI, allowing observations belonging to the same vessel to be organised into individual movement sequences.
 
-### 7.5 Movement Characteristics
+Each reconstructed trajectory represents the geographical movement of a vessel over a defined period. This provides the basis for examining vessel routes, movement patterns and changes in geographical position over time.
 
-Trajectory-related characteristics, including speed and direction, are calculated to examine vessel movement behaviour and changes in movement patterns.
+### Calculation of Trajectory Characteristics
 
-### 7.6 Spatio-Temporal Visualisation
+Following trajectory reconstruction, movement characteristics such as speed and direction are calculated to describe vessel behaviour.
 
-Individual and multiple vessel trajectories are represented through static and interactive maps. Plotly is used to explore three-dimensional movement representations, while other geospatial libraries support interactive exploration.
+These characteristics support the examination of movement patterns and provide opportunities to compare the behaviour of different vessels and trajectories. The resulting information can also contribute to more advanced analyses of maritime traffic conditions.
 
-### 7.7 Trajectory Aggregation and Clustering
+### Spatio-Temporal Visualisation
 
-Individual trajectories are aggregated to identify generalised maritime traffic flows and common movement patterns. Trajectory clustering can be used to investigate groups of vessels following similar routes.
+The reconstructed trajectories are visualised using static and interactive geospatial techniques. Two-dimensional maps provide an overview of vessel routes and spatial distribution, while interactive visualisations allow individual trajectories and selected geographical areas to be explored in greater detail.
 
-### 7.8 Three-Dimensional Trajectory Exploration
+Plotly is used to develop interactive three-dimensional representations, providing an additional perspective on vessel movements across geographical space and time.
 
-Selected vessel trajectories are prepared for interactive three-dimensional visualisation. Kepler.gl and Plotly provide additional ways to explore vessel movements across geographical space and time.
+### Trajectory Aggregation and Clustering
 
-## 8. Expected Outputs
+Individual vessel trajectories can be aggregated to identify broader maritime movement patterns. Instead of examining each vessel independently, trajectory aggregation provides a generalised representation of vessel flows and commonly observed movement corridors.
 
-The analysis can generate the following outputs:
+Trajectory clustering techniques can also be applied to identify groups of vessels following similar geographical routes. These methods provide a basis for exploring maritime traffic concentration and identifying frequently used movement patterns.
 
-- Geographical distribution maps of AIS observations.
-- Vessel speed distribution plots.
-- Individual vessel trajectory maps.
-- Trajectory speed and direction analysis.
-- Aggregated maritime traffic flows.
-- Vessel trajectory clusters.
-- Interactive two-dimensional visualisations.
-- Three-dimensional vessel movement visualisations.
+### Three-Dimensional Movement Visualisation
 
-These outputs can support further investigations into maritime traffic density, shipping corridors, vessel movement patterns and port-area traffic.
+The final stage focuses on the visual exploration of selected vessel trajectory segments in three-dimensional environments. Selected movement segments are prepared for interactive visualisation using tools such as Kepler.gl and Plotly.
 
-## 9. Research Applications
+These representations allow vessel movements to be explored from different perspectives and demonstrate the potential of three-dimensional visual analytics for maritime traffic research.
 
-The analytical framework can be extended to several maritime research areas:
+## Analytical Outputs and Interpretation
 
-1. **Maritime Traffic Density Analysis:** Identifying high-density shipping corridors and areas of concentrated vessel activity.
-2. **Traffic Congestion Assessment:** Investigating vessel waiting, speed reductions and traffic concentration around port approaches.
-3. **Port Operational Efficiency:** Combining AIS trajectories with port-call and berth information to examine vessel turnaround and waiting times.
-4. **Maritime Emissions Assessment:** Integrating vessel movement characteristics with fuel-consumption and emission models.
-5. **Sustainable Maritime Operations:** Evaluating how operational changes and improved traffic management could reduce vessel delays and emissions.
+The project produces several analytical outputs that help interpret the spatial and temporal characteristics of maritime vessel movements.
 
-Combining AIS data with port statistics, vessel technical information and weather data could provide a basis for an integrated assessment of maritime traffic congestion, port efficiency and ship emissions.
+Spatial distribution maps illustrate the geographical coverage of AIS observations and reveal areas of concentrated vessel activity. Speed distribution plots provide an overview of vessel movement characteristics, while reconstructed trajectories illustrate individual vessel routes through the study area.
 
-## 10. Limitations and Considerations
+Trajectory aggregation and clustering provide more generalised representations of maritime traffic flows and can help identify commonly used shipping corridors. Interactive two-dimensional and three-dimensional visualisations further support the exploration of individual and collective vessel movements.
 
-- Analytical results depend on AIS data quality, temporal coverage and geographical resolution.
-- AIS reporting intervals may create gaps in reconstructed vessel trajectories.
-- Missing or incorrect vessel identifiers can affect trajectory reconstruction.
-- Coordinate reference systems must be checked before spatial analysis.
-- Trajectory aggregation and clustering parameters may require adjustment for different study areas.
-- Large AIS datasets can require considerable memory and processing time.
-- Interactive visualisations may require a browser-enabled Jupyter environment.
-- AIS positions alone do not provide direct measurements of fuel consumption or ship emissions.
-- Data licensing and redistribution conditions must be respected.
+Collectively, these outputs demonstrate how AIS position records can be transformed into meaningful spatial information and provide a basis for more detailed maritime traffic investigations.
 
-## 11. Future Development
+## Research Applications and Further Development
 
-Potential extensions include:
+The analytical framework developed in this project can be extended towards several important areas of maritime research.
 
-- AIS-based maritime traffic density modelling.
-- Identification of traffic hotspots and congestion zones.
-- Vessel waiting-time and port-call analysis.
-- Integration of Finnish maritime AIS and port-call datasets.
-- Statistical and machine-learning models for traffic prediction.
-- Estimation of vessel fuel consumption and CO2 emissions.
-- Multi-objective optimisation of maritime traffic and port operations.
+One potential application is **maritime traffic density analysis**, where AIS observations and reconstructed trajectories can be used to examine the geographical concentration of vessel movements and identify high-activity shipping corridors.
 
-## 12. Author
+Another application is **maritime traffic congestion assessment**. By combining vessel trajectories with speed information, anchorage locations and port-call records, it may be possible to investigate vessel waiting behaviour, traffic concentration and operational delays around port approaches.
+
+The framework can also be extended towards **port operational efficiency analysis** by integrating AIS observations with vessel arrival records, berth information, port turnaround times and cargo throughput statistics.
+
+A further research direction involves **ship fuel consumption and emissions assessment**. Vessel movement characteristics can be combined with vessel technical specifications, operational assumptions and suitable fuel-consumption models to estimate fuel consumption and associated emissions. AIS data alone do not directly measure these quantities, so additional technical information and modelling assumptions are necessary.
+
+For future research, AIS data could also be integrated with weather information, port statistics and other maritime datasets to develop a more comprehensive understanding of the relationships between vessel traffic, port performance and environmental sustainability.
+
+## Limitations and Data Considerations
+
+The reliability of the analysis depends on the quality, coverage and temporal resolution of the AIS dataset. Missing observations, incorrect vessel identifiers, inconsistent timestamps and positioning errors may affect trajectory reconstruction and subsequent spatial analysis.
+
+AIS reporting intervals can vary, meaning that reconstructed trajectories may contain gaps between successive observations. The coordinate reference system should also be checked to ensure that spatial calculations are appropriate for the geographical study area.
+
+Trajectory aggregation and clustering parameters are dependent on the characteristics of the dataset and the objectives of the investigation. Therefore, the parameters used in the notebook should be considered examples rather than universally applicable settings.
+
+Large AIS datasets may require substantial computer memory and processing time. Interactive visualisation libraries may also require a browser-enabled Jupyter environment.
+
+Furthermore, AIS data provide information about vessel positions and reported movement characteristics, rather than direct measurements of fuel consumption, emissions or port operational performance. Additional datasets and modelling approaches are required to investigate these aspects reliably.
+
+Users are responsible for ensuring that the AIS data they use are authorised for their intended purpose. Confidential, licensed or restricted datasets should not be uploaded to public repositories unless redistribution is explicitly permitted.
+
+## Author
 
 **Mohammad Anas Ahmed Rizwan**
 
-## 13. Citation and Acknowledgement
+## Citation and Acknowledgement
 
-If you use or extend this project, please acknowledge the original project and the provider of the AIS dataset.
+If this project is used, adapted or extended in further research, please acknowledge the original project and the provider of the underlying AIS dataset.
 
-Please check the applicable dataset licence and terms of use before redistributing or publishing AIS data.
+The applicable data licence and terms of use should be consulted before reproducing, publishing or redistributing the dataset. Any modifications to the analytical methodology should be appropriately documented to support transparency and reproducibility.
 
 ---
 
-**Project:** AIS Spatio-Temporal Data Analysis  
-**Domain:** Maritime Data Analytics | AIS | Geospatial Analysis | Trajectory Modelling  
+**Project Domain:** Maritime Data Analytics, AIS Data Processing, Spatio-Temporal Analysis, Geospatial Visualisation and Vessel Trajectory Modelling.
+
 **Programming Language:** Python
+
+**Primary Environment:** JupyterLab
