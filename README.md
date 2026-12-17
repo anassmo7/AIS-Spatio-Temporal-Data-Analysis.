@@ -13,6 +13,13 @@ The primary emphasis is on understanding the geographical distribution of vessel
 
 The project also demonstrates the use of interactive visualisation technologies to explore maritime movements in two-dimensional and three-dimensional environments. These capabilities provide a foundation for more advanced investigations into maritime traffic density, shipping-route patterns, traffic concentration, congestion and port operational efficiency.
 
+<img width="648" height="502" alt="trajectories" src="https://github.com/user-attachments/assets/4ee1f6b0-641f-4d55-bfc6-9ed60809094a" />
+
+
+
+
+
+
 ## Research Objectives
 
 The overall objective of this project is to establish a structured methodology for processing, analysing and visualising maritime vessel movements using AIS data.
