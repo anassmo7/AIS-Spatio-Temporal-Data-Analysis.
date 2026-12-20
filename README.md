@@ -15,10 +15,7 @@ The project also demonstrates the use of interactive visualisation technologies 
 
 <img width="648" height="502" alt="trajectories" src="https://github.com/user-attachments/assets/4ee1f6b0-641f-4d55-bfc6-9ed60809094a" />
 
-
-
-
-
+<img width="1222" height="841" alt="Screenshot (292)" src="https://github.com/user-attachments/assets/c517fa0a-2d5a-401d-bb26-ed6128dae2d3" />
 
 ## Research Objectives
 
