@@ -8,14 +8,13 @@
 Maritime transportation plays an essential role in international trade and global supply chains. Understanding vessel movement patterns is important for analysing maritime traffic distribution, identifying frequently used shipping routes and examining the spatial and temporal characteristics of vessel activity. The Automatic Identification System (AIS) provides valuable information for this purpose by continuously transmitting vessel-related information, including geographical position, speed, course and identification details.
 
 This project focuses on the application of **Exploratory Spatio-Temporal Data Analysis (ESTDA)** to maritime AIS datasets. It develops a Python-based analytical workflow to investigate vessel movements across geographical space and time. The analysis combines geospatial data processing, trajectory reconstruction, movement-characteristic calculations and interactive visualisation to transform individual AIS position records into meaningful representations of maritime traffic behaviour.
+<img width="1067" height="653" alt="Screenshot (292)" src="https://github.com/user-attachments/assets/fc272c0e-67f3-43cc-a7c9-96f82011bae1" />
 
 The primary emphasis is on understanding the geographical distribution of vessels, examining variations in vessel speed and direction, reconstructing individual vessel trajectories and identifying broader movement patterns through trajectory aggregation. By analysing successive AIS observations, the project explores how individual vessels move through maritime areas and how their trajectories can be represented and interpreted using spatial and temporal analytical techniques.
 
 The project also demonstrates the use of interactive visualisation technologies to explore maritime movements in two-dimensional and three-dimensional environments. These capabilities provide a foundation for more advanced investigations into maritime traffic density, shipping-route patterns, traffic concentration, congestion and port operational efficiency.
 
 <img width="648" height="502" alt="trajectories" src="https://github.com/user-attachments/assets/4ee1f6b0-641f-4d55-bfc6-9ed60809094a" />
-
-<img width="1222" height="841" alt="Screenshot (292)" src="https://github.com/user-attachments/assets/c517fa0a-2d5a-401d-bb26-ed6128dae2d3" />
 
 ## Research Objectives
 
